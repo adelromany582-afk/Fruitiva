@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fruitiva</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+body{
+background:#0b0b0f;
+color:white;
+overflow-x:hidden;
+}
+
+body.modal-open{
+overflow:hidden;
+}
+
+body::before{
+content:'';
+position:fixed;
+width:600px;
+height:600px;
+background:#2ecc71;
+filter:blur(200px);
+top:-200px;
+right:-200px;
+opacity:.25;
+z-index:-1;
+}
+
+body::after{
+content:'';
+position:fixed;
+width:500px;
+height:500px;
+background:#f1c40f;
+filter:blur(220px);
+bottom:-200px;
+left:-200px;
+opacity:.15;
+z-index:-1;
+}
+
+header{
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px 8%;
+position:sticky;
+top:0;
+backdrop-filter:blur(20px);
+background:rgba(0,0,0,.4);
+border-bottom:1px solid rgba(255,255,255,.1);
+z-index:100;
+}
+
+.logo{
+font-size:32px;
+font-weight:800;
+color:#2ecc71;
+}
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+padding:0 8%;
+background:
+linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+url('https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?q=80&w=1600') center/cover;
+}
+
+.hero h1{
+font-size:65px;
+font-weight:800;
+line-height:1.3;
+}
+
+.hero p{
+margin-top:20px;
+opacity:.8;
+font-size:18px;
+}
+
+.hero button{
+margin-top:30px;
+padding:14px 35px;
+border:none;
+border-radius:40px;
+background:#2ecc71;
+color:black;
+font-weight:800;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+.hero button:hover{
+transform:scale(1.05);
+}
+
+.section{
+padding:80px 8%;
+}
+
+.title{
+text-align:center;
+font-size:40px;
+color:#2ecc71;
+margin-bottom:40px;
+font-weight:800;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.1);
+border-radius:20px;
+overflow:hidden;
+transition:.3s;
+cursor:pointer;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 35px rgba(0,0,0,.4);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card-body{
+padding:18px;
+}
+
+.card-body h3{
+font-size:22px;
+margin-bottom:10px;
+}
+
+.price{
+color:#2ecc71;
+font-weight:800;
+font-size:18px;
+margin-bottom:15px;
+}
+
+.btn{
+width:100%;
+padding:13px;
+border:none;
+border-radius:12px;
+background:#2ecc71;
+color:black;
+font-weight:800;
+cursor:pointer;
+font-size:15px;
+}
+
+.modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.9);
+display:none;
+justify-content:center;
+align-items:center;
+padding:20px;
+z-index:1000;
+overflow-y:auto;
+}
+
+.modal-box{
+background:#111;
+max-width:900px;
+width:100%;
+border-radius:25px;
+overflow:hidden;
+display:grid;
+grid-template-columns:1fr 1fr;
+max-height:90vh;
+overflow-y:auto;
+position:relative;
+}
+
+.modal img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.modal-content{
+padding:25px;
+}
+
+.modal-content h2{
+font-size:35px;
+margin-bottom:20px;
+}
+
+input,select{
+width:100%;
+padding:14px;
+margin:10px 0;
+border:none;
+border-radius:12px;
+outline:none;
+font-size:16px;
+}
+
+.total{
+color:#2ecc71;
+font-size:24px;
+font-weight:800;
+margin:15px 0;
+}
+
+.close{
+position:absolute;
+top:15px;
+left:15px;
+background:white;
+color:black;
+width:40px;
+height:40px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+font-weight:bold;
+font-size:22px;
+}
+
+footer{
+margin-top:80px;
+padding:35px 20px;
+background:rgba(255,255,255,.05);
+border-top:1px solid rgba(255,255,255,.1);
+text-align:center;
+}
+
+footer h2{
+font-size:28px;
+color:#2ecc71;
+margin-bottom:15px;
+font-weight:800;
+}
+
+footer p{
+font-size:18px;
+opacity:.9;
+margin-bottom:10px;
+}
+
+footer .phone{
+font-size:24px;
+font-weight:800;
+color:#f1c40f;
+letter-spacing:1px;
+}
+
+.copy{
+margin-top:20px;
+opacity:.5;
+font-size:14px;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:42px;
+}
+
+.modal-box{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Fruitiva</div>
+</header>
+
+<section class="hero">
+
+<div>
+
+<h1>
+فاكهة مجففة<br>
+Premium Experience
+</h1>
+
+<p>
+جودة عالمية - طعم فاخر - تجربة مختلفة
+</p>
+
+<button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+تسوق الآن
+</button>
+
+</div>
+
+</section>
+
+<section class="section" id="products">
+
+<div class="title">
+منتجاتنا
+</div>
+
+<div class="grid">
+
+<!-- مانجو -->
+<div class="card" onclick="openProduct('مانجو مجففة','img1.jpg',195,275)">
+
+<img src="img1.jpg">
+
+<div class="card-body">
+
+<h3>مانجو مجففة</h3>
+
+<div class="price">
+195 - 275 EGP
+</div>
+
+<button class="btn">
+طلب الآن
+</button>
+
+</div>
+
+</div>
+
+<!-- فراولة -->
+<div class="card" onclick="openProduct('فراولة مجففة','https://images.unsplash.com/photo-1464965911861-746a04b4bca6',195,275)">
+
+<img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6">
+
+<div class="card-body">
+
+<h3>فراولة مجففة</h3>
+
+<div class="price">
+195 - 275 EGP
+</div>
+
+<button class="btn">
+طلب الآن
+</button>
+
+</div>
+
+</div>
+
+<!-- أناناس -->
+<div class="card" onclick="openProduct('أناناس مجفف','img5.jpg' ,195,275)">
+
+<img src="img5.jpg">
+
+<div class="card-body">
+
+<h3>أناناس مجفف</h3>
+
+<div class="price">
+195 - 275 EGP
+</div>
+
+<button class="btn">
+طلب الآن
+</button>
+
+</div>
+
+</div>
+
+<!-- موز -->
+<div class="card" onclick="openProduct('موز مجفف','img2.jpg',195,275)">
+
+<img src="img2.jpg">
+
+<div class="card-body">
+
+<h3>موز مجفف</h3>
+
+<div class="price">
+195 - 275 EGP
+</div>
+
+<button class="btn">
+طلب الآن
+</button>
+
+</div>
+
+</div>
+
+<!-- كيوي -->
+<div class="card" onclick="openProduct('كيوي مجفف', 'img4.jpg' ,195,275)">
+
+<img src="img4.jpg">
+
+<div class="card-body">
+
+<h3>كيوي مجفف</h3>
+
+<div class="price">
+195 - 275 EGP
+</div>
+
+<button class="btn">
+طلب الآن
+</button>
+
+</div>
+
+</div>
+
+<!-- ميكس -->
+<div class="card" onclick="openProduct('ميكس فراولة + مانجو','img3.jpg',195,275)">
+
+<img src="img3.jpg">
+
+<div class="card-body">
+
+<h3>ميكس فراولة + مانجو</h3>
+
+<div class="price">
+195 - 275 EGP
+</div>
+
+<button class="btn">
+طلب الآن
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Modal -->
+
+<div class="modal" id="modal">
+
+<div class="modal-box">
+
+<div class="close" onclick="closeModal()">×</div>
+
+<img id="img">
+
+<div class="modal-content">
+
+<h2 id="name"></h2>
+
+<select id="size" onchange="update()">
+
+<option value="40">
+40 جرام
+</option>
+
+<option value="70">
+70 جرام
+</option>
+
+</select>
+
+<input id="qty" type="number" value="1" onchange="update()" placeholder="الكمية">
+
+<div class="total" id="total">
+0 EGP
+</div>
+
+<input id="cname" placeholder="الاسم بالكامل">
+
+<input id="phone" placeholder="رقم الهاتف">
+
+<input id="address" placeholder="العنوان بالتفصيل">
+
+<button class="btn" onclick="sendOrder()">
+إرسال الطلب
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+<h2>
+Fruitiva
+</h2>
+
+<p>
+للتواصل ومتابعة الطلبات
+</p>
+
+<div class="phone">
+01044658675
+</div>
+
+<div class="copy">
+© 2026 Fruitiva - All Rights Reserved
+</div>
+
+</footer>
+
+<script>
+
+emailjs.init({
+publicKey:"Q2ezk7Qstikh7WX-E"
+});
+
+let p40 = 195;
+let p70 = 275;
+
+function openProduct(name,img,a,b){
+
+document.body.classList.add('modal-open');
+
+document.getElementById('modal').style.display='flex';
+
+document.getElementById('name').innerText=name;
+
+document.getElementById('img').src=img;
+
+p40=a;
+p70=b;
+
+update();
+
+}
+
+function closeModal(){
+
+document.body.classList.remove('modal-open');
+
+document.getElementById('modal').style.display='none';
+
+}
+
+function update(){
+
+let s=document.getElementById('size').value;
+
+let q=document.getElementById('qty').value;
+
+let price=s==40?p40:p70;
+
+document.getElementById('total').innerText=(price*q)+" EGP";
+
+}
+
+function sendOrder(){
+
+emailjs.send(
+
+"service_dljgqf5",
+
+"template_63ut2a7",
+
+{
+
+product:document.getElementById('name').innerText,
+
+size:document.getElementById('size').value,
+
+qty:document.getElementById('qty').value,
+
+name:document.getElementById('cname').value,
+
+phone:document.getElementById('phone').value,
+
+address:document.getElementById('address').value
+
+}
+
+).then(()=>{
+
+alert("تم إرسال الطلب بنجاح");
+
+closeModal();
+
+}).catch((err)=>{
+
+alert("حدث خطأ في الإرسال");
+
+console.log(err);
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
